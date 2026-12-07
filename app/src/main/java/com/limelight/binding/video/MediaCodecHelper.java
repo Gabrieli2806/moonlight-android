@@ -188,11 +188,10 @@ public class MediaCodecHelper {
             whitelistedHevcDecoders.add("omx.amlogic");
         }
 
-        // Realtek SoCs are used inside many Android TV devices and can only do 4K60 with HEVC.
-        // We'll enable those HEVC decoders by default and see if anything breaks.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            whitelistedHevcDecoders.add("omx.realtek");
-        }
+        // Realtek SoCs are used inside many Android TV devices. Their HEVC decoder is about twice
+        // as slow as H.264 (measured on a TCL RTD2885 TV: ~27 ms vs ~12 ms at 1080p60), so we
+        // no longer prefer it. HEVC is still picked when H.264 can't meet the performance point
+        // (4K60), for HDR, or when the user forces it.
 
         // These theoretically have good HEVC decoding capabilities (potentially better than
         // their AVC decoders), but haven't been tested enough
